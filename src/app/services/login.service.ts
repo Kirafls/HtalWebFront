@@ -18,7 +18,7 @@ export class LoginService {
       tap((response: any) => {
         //console.log('✅ Respuesta del servidor:', response);
         // Asume que la respuesta tiene: { token: string, nivel: number, username: string }
-        this.saveUserData(response.token, response.usuario.userLevel, response.usuario.nombre);
+        this.saveUserData(response.token, response.usuario.userLevel, response.usuario.nombre, credentials.numemp.toUpperCase());
       }),
       catchError((error) => {
         console.error('❌ Error en la solicitud HTTP:', error);
@@ -27,11 +27,12 @@ export class LoginService {
     );
   }
 
-  saveUserData(token: string, userLevel: number, username: string): void {
+  saveUserData(token: string, userLevel: number, username: string, numemp: string): void {
     //console.log('💾 Guardando datos del usuario en localStorage:', { token, userLevel, username });
     localStorage.setItem('token', token);
     localStorage.setItem('userLevel', userLevel.toString());
     localStorage.setItem('username', username);
+    localStorage.setItem('numemp', numemp);
   }
 
   getToken(): string | null {

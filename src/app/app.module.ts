@@ -10,16 +10,21 @@ import { HttpClientModule } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MenuComponent } from './components/menu/menu.component';
 import { InicioComponent } from './components/inicio/inicio.component';
-
-
-
+import { EstadisticasComponent } from './components/estadisticas/estadisticas.component';
+import { CuentasComponent } from './components/cuentas/cuentas.component';
+import { ReportesactivosComponent } from './components/reportesactivos/reportesactivos.component';
+import { FooterComponent } from './components/footer/footer.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
     MenuComponent,
-    InicioComponent
+    InicioComponent,
+    ReportesactivosComponent,
+    EstadisticasComponent,
+    CuentasComponent,
+    FooterComponent
   ],
   imports: [
     BrowserModule,

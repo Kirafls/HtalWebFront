@@ -6,10 +6,16 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class NuserService {
-  private bduser= 'http://localhost:3000/bd/nuser';
+  private bduser= 'http://localhost:3000';
   constructor(private http: HttpClient) { }
-    
-  sendUser(user: string,contra:string):Observable<any>{
-    return this.http.post(this.bduser,{user,contra});
+
+  //Toma los usuarios desde el back, esta funcion tambien puede ser usada para buscar usuario
+  getUsuarios(cadena: string, numemp: string): Observable<any> {
+    return this.http.post(`${this.bduser}/data/usuarios`, { cadena, numemp });
   }
+
+  modificarUser(numemp: string, nombre: string, turno: number, estado: number): Observable<any> {
+    return this.http.post(`${this.bduser}/data/modificar`, { numemp, nombre, turno, estado });
+  }
+
 }
