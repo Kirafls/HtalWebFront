@@ -8,6 +8,7 @@ interface usuario {
   nombre: string;
   turno: number;
   estado: number;
+  tipo_cuenta: number; 
   // Add other fields as needed
 }
 
@@ -31,6 +32,7 @@ export class CuentasComponent implements OnInit {
     this.usuarios.getUsuarios("",localStorage.getItem('numemp')?? "").subscribe({
       next: (data) => {
         this.users = data;
+        console.log('Empleados cargados:', this.users);
       },
       error: (err) => {
         console.error('Error al cargar empleados', err);
@@ -44,6 +46,14 @@ export class CuentasComponent implements OnInit {
       case 2: return 'Mañana';
       case 3: return 'Tarde';
       case 4: return 'Administrativo';
+      default: return 'Desconocido';
+    }
+  }
+
+  getPermisoTexto(permiso: number): string {
+    switch (permiso) {
+      case 1: return 'Encargado';
+      case 0: return 'Administrador';
       default: return 'Desconocido';
     }
   }
@@ -80,7 +90,8 @@ export class CuentasComponent implements OnInit {
     this.seleccionado.num_emp,
     this.seleccionado.nombre.toUpperCase(),
     this.seleccionado.turno,
-    this.seleccionado.estado
+    this.seleccionado.estado,
+    this.seleccionado.tipo_cuenta
   ).subscribe({
     next: (resp) => {
       console.log("Empleado modificado correctamente", resp);

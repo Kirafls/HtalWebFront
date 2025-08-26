@@ -1,1 +1,17 @@
-<p>estadisticas works!</p>
+<h2>Reportes cerrados por mes</h2>
+<div style="display: block;">
+  <canvas baseChart
+          [data]="reportesChartData"
+          [options]="chartOptions"
+          [type]="reportesChartType">
+  </canvas>
+</div>
+
+<h2>Herramentales usados por día</h2>
+<div style="display: block;">
+  <canvas baseChart
+          [data]="herramentalesChartData"
+          [options]="chartOptions"
+          [type]="herramentalesChartType">
+  </canvas>
+</div>

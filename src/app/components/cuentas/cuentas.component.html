@@ -18,6 +18,7 @@
         <th>Nombre</th>
         <th>Turno</th>
         <th>Estado</th>
+        <th>Permiso</th>
       </tr>
     </thead>
     <tbody>
@@ -28,6 +29,7 @@
         <td>{{ emp.nombre }}</td>
         <td>{{ getTurnoTexto(emp.turno) }}</td>
         <td>{{ getEstadoTexto(emp.estado) }}</td>
+        <td>{{ getPermisoTexto(emp.tipo_cuenta) }}</td>
       </tr>
     </tbody>
   </table>
@@ -48,7 +50,7 @@
       </div>
 
       <div class="row mb-3">
-        <div class="col-md-6">
+        <div class="col-md-4">
           <label class="form-label">Turno</label>
           <select class="form-select" [(ngModel)]="seleccionado.turno" name="turno">
             <option [value]="1">Noche</option>
@@ -57,11 +59,18 @@
             <option [value]="4">Administrativo</option>
           </select>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
           <label class="form-label">Estado</label>
           <select class="form-select" [(ngModel)]="seleccionado.estado" name="estado">
             <option [value]="1">Activo</option>
             <option [value]="0">Bloqueado</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Tipo de Cuenta</label>
+          <select class="form-select" [(ngModel)]="seleccionado.tipo_cuenta" name="tipo_cuenta">
+            <option [value]="0">Administrador</option>
+            <option [value]="1">Encargado</option>
           </select>
         </div>
       </div>
@@ -70,3 +79,4 @@
     </form>
   </div>
 </div>
+

@@ -1,1 +1,35 @@
-/* You can add global styles to this file, and also import other style files */
+/* HTML y body ocupan toda la altura */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* app-root como contenedor flex vertical */
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Main ocupa todo el espacio disponible y tiene tamaño mínimo */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 800px; /* Tamaño mínimo, puedes ajustar según tu diseño */
+}
+
+/* Contenedor interno que crece */
+.fondo-div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenido interno con margen */
+.fondo-div > .contenido-interno {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 5rem;
+}

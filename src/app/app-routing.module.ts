@@ -6,6 +6,7 @@ import { InicioComponent } from './components/inicio/inicio.component';
 import { CuentasComponent } from './components/cuentas/cuentas.component';
 import { ReportesactivosComponent } from './components/reportesactivos/reportesactivos.component';
 import { EstadisticasComponent } from './components/estadisticas/estadisticas.component';
+import { ReporteshistorialComponent } from './components/reporteshistorial/reporteshistorial.component';
 
 
 const routes: Routes = [
@@ -14,6 +15,7 @@ const routes: Routes = [
   { path: 'cuentas', component: CuentasComponent, canActivate: [AuthGuard] },
   { path: 'reportes', component: ReportesactivosComponent, canActivate: [AuthGuard] },
   { path: 'estadisticas', component: EstadisticasComponent, canActivate: [AuthGuard] },
+  { path: 'reporteshistorial', component: ReporteshistorialComponent, canActivate: [AuthGuard] },
   { path: '', redirectTo: 'inicio', pathMatch: 'full' }, // Redirige a /login
 ];
 

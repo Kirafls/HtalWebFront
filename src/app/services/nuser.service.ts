@@ -14,8 +14,28 @@ export class NuserService {
     return this.http.post(`${this.bduser}/data/usuarios`, { cadena, numemp });
   }
 
-  modificarUser(numemp: string, nombre: string, turno: number, estado: number): Observable<any> {
-    return this.http.post(`${this.bduser}/data/modificar`, { numemp, nombre, turno, estado });
+  modificarUser(numemp: string, nombre: string, turno: number, estado: number, permiso: number): Observable<any> {
+    return this.http.post(`${this.bduser}/data/modificar`, { numemp, nombre, turno, estado, permiso });
+  }
+
+  getReportesActivos(): Observable<any> {
+    return this.http.get(`${this.bduser}/data/reportes`);
+  }
+
+  cerrarReporte(id_reporte: string, solucion: string, id_htal: string): Observable<any> {
+    return this.http.post(`${this.bduser}/data/cerrarReporte`, { id_reporte, solucion, id_htal });
+  }
+
+  getHistorialReportes(): Observable<any> {
+    return this.http.get(`${this.bduser}/data/historialReportes`);
+  }
+
+  getReportesMensuales(): Observable<any> {
+    return this.http.get(`${this.bduser}/data/reportesMensuales`);
+  }
+
+  getRegistrosPorDia(): Observable<any> {
+    return this.http.get(`${this.bduser}/data/htalxdia`);
   }
 
 }

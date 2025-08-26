@@ -14,6 +14,8 @@ import { EstadisticasComponent } from './components/estadisticas/estadisticas.co
 import { CuentasComponent } from './components/cuentas/cuentas.component';
 import { ReportesactivosComponent } from './components/reportesactivos/reportesactivos.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { ReporteshistorialComponent } from './components/reporteshistorial/reporteshistorial.component';
+import { NgChartsModule } from 'ng2-charts';
 
 @NgModule({
   declarations: [
@@ -24,14 +26,16 @@ import { FooterComponent } from './components/footer/footer.component';
     ReportesactivosComponent,
     EstadisticasComponent,
     CuentasComponent,
-    FooterComponent
+    FooterComponent,
+    ReporteshistorialComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgChartsModule
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: LoginInterceptor, multi: true },

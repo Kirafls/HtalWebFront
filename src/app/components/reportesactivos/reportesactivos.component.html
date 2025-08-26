@@ -1,1 +1,95 @@
-<p>reportesactivos works!</p>
+<div class="container mt-4">
+  <h3 class="mb-3">Lista de Reportes</h3>
+
+  <!-- Encabezado con métricas -->
+  <div class="alert alert-info">
+    <h5>📊 Resumen de Reportes Abiertos</h5>
+    <p>Total abiertos: <strong>{{ getTotalAbiertos() }}</strong></p>
+    <ul>
+
+      <li>Otro: <strong>{{ getAbiertosPorTipo(1) }}</strong></li>
+      <li>Extravio o pérdida: <strong>{{ getAbiertosPorTipo(2) }}</strong></li>
+      <li>Falla o daño: <strong>{{ getAbiertosPorTipo(3) }}</strong></li>
+      <li>Mantenimiento o reparación: <strong>{{ getAbiertosPorTipo(4) }}</strong></li>
+    </ul>
+  </div>
+  <!-- Tabla de reportes -->
+  <table class="table table-hover table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>ID Reporte</th>
+        <th>ID Encargado</th>
+        <th>ID Operario</th>
+        <th>ID Herramental</th>
+        <th>Estado</th>
+        <th>Tipo Reporte</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rep of reportes"
+          (click)="seleccionarReporte(rep)"
+          [class.table-info]="reporteSeleccionado?.id_reporte === rep.id_reporte">
+        <td>{{ rep.id_reporte }}</td>
+        <td>{{ rep.id_encargado }}</td>
+        <td>{{ rep.id_op }}</td>
+        <td>{{ rep.id_htal }}</td>
+        <td>{{ rep.estado === 1 ? 'Abierto' : 'Cerrado' }}</td>
+        <td>{{ rep.tipo_reporte === 1 ? 'Preventivo' : 'Correctivo' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Detalles del reporte -->
+<div *ngIf="reporteSeleccionado" class="mt-4">
+  <h4>Detalles del Reporte</h4>
+  <form>
+    <div class="mb-3">
+      <label class="form-label">ID Reporte</label>
+      <input class="form-control" [(ngModel)]="reporteSeleccionado.id_reporte" name="id_reporte" readonly>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">ID Encargado</label>
+        <input class="form-control" [(ngModel)]="reporteSeleccionado.id_encargado" name="id_encargado" readonly>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">ID Operario</label>
+        <input class="form-control" [(ngModel)]="reporteSeleccionado.id_op" name="id_op" readonly>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">ID Herramental</label>
+      <input class="form-control" [(ngModel)]="reporteSeleccionado.id_htal" name="id_htal" readonly>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Problemática</label>
+      <textarea class="form-control" [(ngModel)]="reporteSeleccionado.problematica" name="problematica" rows="3" readonly></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Solución</label>
+      <textarea class="form-control" [(ngModel)]="reporteSeleccionado.solucion" name="solucion" rows="2"></textarea>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Fecha Abierto</label>
+        <input class="form-control" [value]="reporteSeleccionado.fecha_abierto | date:'short'" readonly>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Fecha Cierre</label>
+        <input class="form-control" [value]="reporteSeleccionado.fecha_cierre ? (reporteSeleccionado.fecha_cierre | date:'short') : ''" readonly>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Tipo de Reporte</label>
+      <input class="form-control" [value]="reporteSeleccionado.tipo_reporte === 1 ? 'Preventivo' : 'Correctivo'" readonly>
+    </div>
+
+    <button type="button" class="btn btn-primary" (click)="guardarSolucion()">Guardar Solución</button>
+  </form>
+</div>
