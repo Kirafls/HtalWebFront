@@ -1,23 +1,11 @@
-/* Contenedor del nav */
+/* Navbar principal */
 .animated-nav {
-    width: 100%;
-    background: linear-gradient(180deg, #000000, #073b89); /* Negro a azul */
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
-    position: fixed;
-    top: 0;
-    z-index: 999;
-}
-
-.animated-nav ul {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-}
-
-.animated-nav li {
-  margin: 0 20px;
+  width: 100%;
+  background: linear-gradient(180deg, #000000, #073b89); /* Negro a azul */
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 0;
+  z-index: 999;
 }
 
 .animated-nav a {
@@ -28,7 +16,7 @@
   text-decoration: none;
   font-size: 16px;
   text-transform: uppercase;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .animated-nav a::after {
@@ -51,7 +39,6 @@
   transform: scale(1.05);
 }
 
-/* Estilo para enlace activo */
 .animated-nav a.active {
   color: #ffff1f;
 }
@@ -60,10 +47,59 @@
   width: 100%;
 }
 
-/* Espaciado para el contenido que viene después del menú */
+/* Ajuste para el body */
 body {
   margin: 0;
   padding-top: 70px;
   font-family: sans-serif;
   background: #000000;
+}
+
+/* Dropdown del usuario */
+.user-dropdown .dropdown-menu {
+  background: linear-gradient(180deg, #000000, #073b89); /* Igual que navbar */
+  border: none;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  min-width: 200px;
+  padding: 0.5rem 0;
+}
+
+/* Items dentro del dropdown */
+.user-dropdown .dropdown-item {
+  color: #ecf0f1;
+  font-size: 15px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 10px 20px;
+}
+
+/* Animación underline igual que navbar */
+.user-dropdown .dropdown-item::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: 5px;
+  background: #ffff1f;
+  transition: width 0.4s ease;
+}
+
+.user-dropdown .dropdown-item:hover::after {
+  width: 100%;
+}
+
+.user-dropdown .dropdown-item:hover {
+  background: transparent;
+  color: #ffff1f;
+  transform: scale(1.05);
+}
+
+/* Nombre del usuario */
+.username {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #ecf0f1;
 }

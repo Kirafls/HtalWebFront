@@ -7,13 +7,17 @@ import { LoginService } from 'src/app/services/login.service';
   styleUrls: ['./menu.component.css']
 })
 export class MenuComponent implements OnInit {
-
+  public nombreUsuario: string = '';
   constructor(public loginService: LoginService) { }
 
   ngOnInit(): void {
+   this.loginService.username$.subscribe(nombre => {
+    this.nombreUsuario = nombre;
+    });
   }
 
   salir(): void {
     this.loginService.logout();
   }
+
 }

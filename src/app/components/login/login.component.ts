@@ -21,8 +21,9 @@ login() {
     .subscribe({
       next: (response: any) => {
         if (response?.token && response?.usuario) {
-          console.log('Login exitoso:', response.username);
+          console.log('Login exitoso:', response.username);          
           this.router.navigate(['/inicio']);
+          
         } else {
           this.errorMessage = 'Estructura de respuesta inválida';
           console.error('Estructura de respuesta incorrecta:', response);

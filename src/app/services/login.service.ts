@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable, throwError ,BehaviorSubject } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 
@@ -9,6 +9,10 @@ import { Router } from '@angular/router';
 })
 export class LoginService { 
   private apiUrl = 'http://localhost:3000';
+
+  // 🔹 Subject reactivo para el nombre del usuario
+  private usernameSubject = new BehaviorSubject<string>(localStorage.getItem('username') || '');
+  public username$ = this.usernameSubject.asObservable();
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -38,6 +42,9 @@ export class LoginService {
     localStorage.setItem('userLevel', userLevel.toString());
     localStorage.setItem('username', username);
     localStorage.setItem('numemp', numemp);
+
+    // 🔹 Avisar a todos los que estén suscritos (ej. navbar)
+    this.usernameSubject.next(username);
   }
 
   getToken(): string | null {
@@ -58,6 +65,10 @@ export class LoginService {
     localStorage.removeItem('userLevel');
     localStorage.removeItem('username');
     localStorage.removeItem('numemp');
+
+    // 🔹 Avisar que ya no hay usuario
+    this.usernameSubject.next('');
+    
     this.router.navigate(['/login']);
   }
 
@@ -144,4 +155,7 @@ export class LoginService {
     return `${this.isAuthenticated() ? '✅' : '❌'} ${name || 'Usuario'} - Nivel ${level}`;
   }
 
+  cambiarContrasena(numemp: string, nuevaContrasena: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/data/cambioc`, { numemp, nuevaContrasena });
+  }
 }

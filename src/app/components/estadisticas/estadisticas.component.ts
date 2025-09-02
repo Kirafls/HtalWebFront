@@ -20,7 +20,19 @@ export class EstadisticasComponent {
   public herramentalesChartType: ChartType = 'line';
   public herramentalesChartData: ChartConfiguration['data'] = {
     labels: [],
-    datasets: [{ data: [], label: 'Herramentales usados', borderColor: '#FF6384', fill: false }]
+    datasets: [{ data: [], label: 'Herramentales usados', borderColor: '#3227d2ff', fill: false }]
+  };
+
+  public masUsadosChartType: ChartType = 'bar';
+public masUsadosChartData: ChartConfiguration['data'] = {
+  labels: [],
+  datasets: [
+    { 
+      data: [], 
+      label: 'Más usados', 
+      backgroundColor: ['#36A2EB', '#FFCE56'] 
+    }
+  ]
   };
 
   constructor(private reportesService: NuserService) {}
@@ -53,6 +65,22 @@ export class EstadisticasComponent {
      datasets: [
        { data: totales, label: 'Herramentales usados', borderColor: '#FF6384', fill: false }
      ]
+    };
+  });
+
+  this.reportesService.getMasUsados().subscribe(data => {
+    const ids = data.map((d: { id_htal: string }) => d.id_htal);
+    const totales = data.map((d: { horas_uso: number }) => d.horas_uso);
+
+    this.masUsadosChartData = {
+      labels: ids,
+      datasets: [
+        { 
+          data: totales, 
+          label: 'Más usados', 
+          backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#9C27B0'] 
+        }
+      ]
     };
   });
   }

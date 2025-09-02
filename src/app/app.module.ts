@@ -16,6 +16,7 @@ import { ReportesactivosComponent } from './components/reportesactivos/reportesa
 import { FooterComponent } from './components/footer/footer.component';
 import { ReporteshistorialComponent } from './components/reporteshistorial/reporteshistorial.component';
 import { NgChartsModule } from 'ng2-charts';
+import { CambiocComponent } from './components/cambioc/cambioc.component';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import { NgChartsModule } from 'ng2-charts';
     EstadisticasComponent,
     CuentasComponent,
     FooterComponent,
-    ReporteshistorialComponent
+    ReporteshistorialComponent,
+    CambiocComponent
   ],
   imports: [
     BrowserModule,

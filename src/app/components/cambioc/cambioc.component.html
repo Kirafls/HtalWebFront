@@ -1,0 +1,45 @@
+<div class="login">
+  <div class="login-screen">
+
+    <!-- FORMULARIO LOGIN -->
+    <div *ngIf="!bandera">
+      <div class="app-title">
+        <h1>Login</h1>
+        <p>Por favor, valida tus credenciales</p>
+      </div>
+
+      <form (submit)="login(); $event.preventDefault()">
+        <div class="control-group">
+          <input type="text" class="login-field" placeholder="Usuario" [(ngModel)]="username" name="username">
+        </div>
+
+        <div class="control-group">
+          <input type="password" class="login-field" placeholder="Contraseña" [(ngModel)]="password" name="password">
+        </div>
+
+        <button class="btn btn-primary btn-large btn-block" type="submit">Iniciar sesión</button>   
+      </form>
+    </div>
+
+    <!-- FORMULARIO CAMBIO DE CONTRASEÑA -->
+    <div *ngIf="bandera">
+      <div class="app-title">
+        <h1>Cambio de contraseña</h1>
+        <p>Introduce tu nueva contraseña</p>
+      </div>
+
+      <form (submit)="cambiocontrasena(); $event.preventDefault()">
+        <div class="control-group">
+          <input type="password" class="login-field" placeholder="Nueva contraseña" [(ngModel)]="newPassword" name="newPassword">
+        </div>
+
+        <div class="control-group">
+          <input type="password" class="login-field" placeholder="Confirmar contraseña" [(ngModel)]="confirmPassword" name="confirmPassword">
+        </div>
+
+        <button class="btn btn-primary btn-large btn-block" type="submit">Cambiar contraseña</button>
+      </form>
+    </div>
+
+  </div>
+</div>

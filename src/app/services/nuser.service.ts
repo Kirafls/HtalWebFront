@@ -38,4 +38,8 @@ export class NuserService {
     return this.http.get(`${this.bduser}/data/htalxdia`);
   }
 
+  getMasUsados(): Observable<any> {
+    return this.http.get(`${this.bduser}/data/masusados`);
+  }
+
 }
